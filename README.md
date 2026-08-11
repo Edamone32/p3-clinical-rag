@@ -220,21 +220,51 @@ meaningless number. v2 controls lexical overlap explicitly, and
 `tests/test_rag.py::test_strata_respect_their_lexical_overlap_bands` is what stops
 it regressing.
 
-## Generation
+## Generation — measured 2026-08-11
 
-Two generators (`src/generate.py`). The default `ExtractiveGenerator` selects
+Two generators (`src/generate.py`), run over all 100 answerable gold questions
+with `src/run_generation.py`. The default `ExtractiveGenerator` selects
 supporting sentences verbatim with `[PMID:…]` citations — it **cannot**
 hallucinate, so it is the faithfulness ceiling, and "show me the sentences" is
-often what a clinician wants anyway. `LLMGenerator` is a small instruction-tuned
-causal LM with a citation-required prompt; **it was not run for the numbers above**
-and no generation metric is claimed from it.
+often what a clinician wants anyway. `LLMGenerator` is a real, small (0.5B
+parameter) instruction-tuned causal LM (`Qwen/Qwen2.5-0.5B-Instruct`, transformers,
+CPU, no API key) with a citation-required prompt.
+
+| | extractive (ceiling) | LLMGenerator (real, 0.5B, CPU) |
+|---|---|---|
+| Abstain rate | 0.0% | **49.0%** |
+| Supported rate (grounding, lower bound) | 1.000 | **0.594** |
+| Citation validity | 1.000 | **0.020** |
+| Cited rate (answers with a `[PMID:…]` tag) | 0.750 | **0.000** |
+| p50 / p95 latency | 1.7 ms / 2.9 ms | **54.7 s / 182.2 s** |
+
+**The headline finding: a 0.5B model effectively cannot follow the citation-format
+instruction.** It is not that citations are occasionally wrong — `cited_rate` is
+0.000, meaning across all 100 answers not one sentence carried the required
+`[PMID:…]` tag. `citation_validity` (2.0%) is not a contradiction: it is computed
+over a looser regex (`PMID:\d+` anywhere in the raw text, without the brackets)
+against a much smaller denominator (only the ~51% of answers that did not abstain,
+and only when that loose pattern matched at all), so it is measuring a rarer,
+weaker signal than `cited_rate`. Both numbers point the same way: **format
+compliance, not factual content, is what a model this small fails at.**
+`supported_rate` (0.594) — a lexical lower bound on faithfulness — is meaningfully
+below the extractive ceiling but well above zero, meaning the model is often
+saying roughly the right thing while simultaneously failing to cite it, which is
+exactly the "confident but uncitable" failure mode this project was built to catch.
+
+**Latency is the second finding.** p50 55s and p95 182s per question on CPU is not
+close to production-viable; a larger model, quantisation, or a GPU would all help,
+but the more basic fix — a citation-format check-and-retry loop, the same pattern
+P8 uses for JSON — was not implemented here and is the obvious next step before
+trying a bigger model.
 
 Faithfulness is measured by IDF-weighted lexical grounding per answer sentence plus
 a citation-validity check (does the cited PMID appear in the retrieved context?).
 This is cheaper and fully deterministic compared to an LLM judge, and its
 limitation is explicit: it under-credits correct paraphrase, so it is a **lower
 bound** on faithfulness. An LLM judge has the opposite problem — its errors are
-correlated with the generator's.
+correlated with the generator's. No RAGAS numbers are claimed — RAGAS itself
+needs an LLM judge, which was out of scope alongside everything else in this run.
 
 ## Known limitations
 
@@ -242,9 +272,13 @@ correlated with the generator's.
 - Single gold document per question. Several other abstracts in a 2,370-document
   corpus on one topic would often answer the same question; scoring them as misses
   makes the reported recall a lower bound.
-- No end-to-end generation evaluation (no RAGAS numbers) because no generator was
-  run. The retrieval ceiling, the abstention curve and the grounding harness are
-  what exists.
+- No RAGAS numbers (RAGAS needs an LLM judge, out of scope here). The lexical
+  grounding score in its place is a stated lower bound, not a substitute.
+- The 0.5B `LLMGenerator` was only tested with a single fixed prompt. It is not
+  known whether a stricter prompt, few-shot citation examples, or constrained
+  decoding would fix the format-compliance failure above, or whether it is a
+  genuine capability floor for a model this small — that comparison has not
+  been run.
 - No QLoRA fine-tune. The plan called for one; it needs a GPU.
 - 2.7 s p50 with the reranker is too slow for an interactive product. The standard
   fix is reranking fewer candidates (top-20 instead of top-50) and quantising the

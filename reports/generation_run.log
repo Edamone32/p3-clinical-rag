@@ -4,3 +4,27 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 loading index + reranker ...
 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  51%|#####1    | 102/199 [00:00<00:00, 1019.78it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 1168.52it/s]
 Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights:  84%|########3 | 88/105 [00:00<00:00, 877.57it/s]Loading weights: 100%|##########| 105/105 [00:00<00:00, 996.49it/s]
+retrieving top-5 context per question ...
+building corpus IDF for the grounding score ...
+running ExtractiveGenerator (the faithfulness ceiling) ...
+loading Qwen/Qwen2.5-0.5B-Instruct for LLMGenerator (first run downloads the model) ...
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  38%|###7      | 109/290 [00:00<00:00, 1075.91it/s]Loading weights:  75%|#######4  | 217/290 [00:00<00:00, 1016.51it/s]Loading weights: 100%|##########| 290/290 [00:00<00:00, 1048.05it/s]
+running LLMGenerator ...
+
+==============================================================================
+GENERATION EVAL — Qwen/Qwen2.5-0.5B-Instruct vs. extractive ceiling, 100 questions
+==============================================================================
+            n_questions  abstain_rate  mean_supported_rate  mean_unsupported_rate  mean_citation_validity  mean_cited_rate  gold_doc_cited_rate  p50_latency_ms  p95_latency_ms
+generator                                                                                                                                                                      
+extractive          100        0.0000               1.0000                 0.0000                  1.0000           0.7500               0.7700          1.6721          2.9032
+llm                 100        0.4900               0.5943                 0.4057                  0.0196           0.0000               0.0000      54704.5491     182214.6465
+
+supported_rate by stratum:
+generator  extractive    llm
+stratum                     
+general        1.0000 0.7500
+lexical        1.0000 0.6208
+numeric        1.0000    NaN
+semantic       1.0000 0.4152
+
+wrote C:\Users\tagor\OneDrive\Desktop\Placements\projects\p3-clinical-rag\reports/generation_per_question.csv, generation_summary.{csv,json}

@@ -1,29 +1,29 @@
 {
   "model": "Qwen/Qwen2.5-0.5B-Instruct",
-  "n_questions": 5,
+  "n_questions": 100,
   "backend": "real transformers model, CPU, run locally",
   "summary": {
     "extractive": {
-      "n_questions": 5,
+      "n_questions": 100,
       "abstain_rate": 0.0,
       "mean_supported_rate": 1.0,
       "mean_unsupported_rate": 0.0,
       "mean_citation_validity": 1.0,
       "mean_cited_rate": 0.75,
-      "gold_doc_cited_rate": 1.0,
-      "p50_latency_ms": 0.7262000003720459,
-      "p95_latency_ms": 1.0721399999965797
+      "gold_doc_cited_rate": 0.77,
+      "p50_latency_ms": 1.6721499998766376,
+      "p95_latency_ms": 2.9031600003236226
     },
     "llm": {
-      "n_questions": 5,
-      "abstain_rate": 0.4,
-      "mean_supported_rate": 0.5,
-      "mean_unsupported_rate": 0.5,
-      "mean_citation_validity": 0.0,
+      "n_questions": 100,
+      "abstain_rate": 0.49,
+      "mean_supported_rate": 0.5943043884220355,
+      "mean_unsupported_rate": 0.4056956115779645,
+      "mean_citation_validity": 0.0196078431372549,
       "mean_cited_rate": 0.0,
       "gold_doc_cited_rate": 0.0,
-      "p50_latency_ms": 35510.15589999997,
-      "p95_latency_ms": 43336.00149999975
+      "p50_latency_ms": 54704.54910000035,
+      "p95_latency_ms": 182214.64653000003
     }
   }
 }
