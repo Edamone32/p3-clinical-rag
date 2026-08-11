@@ -1,0 +1,21 @@
+{
+  "confidence_auc_answerability": 0.913,
+  "no_gate": {
+    "tau": 0.0,
+    "coverage": 1.0,
+    "answered_total": 130.0,
+    "correct_refusal_rate": 0.0,
+    "wrong_refusal_rate": 0.0,
+    "unsupported_answer_rate": 0.4,
+    "grounded_answer_rate": 0.6
+  },
+  "chosen": {
+    "tau": 0.1356,
+    "coverage": 0.85,
+    "answered_total": 90.0,
+    "correct_refusal_rate": 0.8333333333333334,
+    "wrong_refusal_rate": 0.15,
+    "unsupported_answer_rate": 0.13076923076923078,
+    "grounded_answer_rate": 0.8111111111111111
+  }
+}

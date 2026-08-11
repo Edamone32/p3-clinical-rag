@@ -1,0 +1,11 @@
+qid,stratum,generator,abstained,latency_ms,n_sentences,supported_rate,unsupported_rate,mean_support,citation_validity,cited_rate,gold_doc_cited,answer_len_chars
+q001,numeric,extractive,False,1.110400000015943,4,1.0,0.0,1.0,1.0,0.75,True,737
+q002,lexical,extractive,False,0.6463999998231884,4,1.0,0.0,1.0,1.0,0.75,True,970
+q003,lexical,extractive,False,0.6645999997090257,4,1.0,0.0,1.0,1.0,0.75,True,1133
+q004,numeric,extractive,False,0.9190999999191263,4,1.0,0.0,1.0,1.0,0.75,True,808
+q005,general,extractive,False,0.7262000003720459,4,1.0,0.0,1.0,1.0,0.75,True,687
+q001,numeric,llm,True,28111.41439999983,0,,,,,,False,21
+q002,lexical,llm,False,41174.98389999992,2,0.0,1.0,0.231356123617957,0.0,0.0,False,477
+q003,lexical,llm,False,35510.15589999997,2,0.5,0.5,0.5819251055301019,0.0,0.0,False,404
+q004,numeric,llm,True,23397.11989999978,0,,,,,,False,21
+q005,general,llm,False,43876.255899999705,3,1.0,0.0,0.9580634859277378,0.0,0.0,False,493
